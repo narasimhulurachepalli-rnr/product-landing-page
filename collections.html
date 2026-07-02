@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Golden Aura Collections – Browse our complete luxury jewellery catalogue featuring diamond rings, necklaces, earrings, bracelets, bridal sets, gemstone jewellery, and more. 130+ premium designs.">
+  <meta name="keywords" content="luxury jewellery collections, diamond rings, gold necklaces, bridal jewelry, emerald, ruby, sapphire, pearl, rose gold, platinum">
+  <meta name="author" content="Golden Aura">
+  <title>Collections | Golden Aura – Luxury Jewellery</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="collections.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+</head>
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Golden Aura</div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo" aria-label="Golden Aura Home">
+        <div class="logo-icon">✦</div>
+        <span>Golden Aura</span>
+      </a>
+
+      <div class="nav-links" id="nav-links" role="menubar">
+        <a href="index.html" role="menuitem">Home</a>
+        <a href="collections.html" role="menuitem" class="active">Collections</a>
+        <a href="index.html#best-sellers" role="menuitem">New Arrivals</a>
+        <a href="index.html#best-sellers" role="menuitem">Best Sellers</a>
+        <a href="index.html#why-choose" role="menuitem">About</a>
+        <a href="index.html#newsletter" role="menuitem">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Search -->
+        <button class="nav-action-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <!-- Wishlist -->
+        <button class="nav-action-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge">2</span>
+        </button>
+        <!-- Cart -->
+        <button class="nav-action-btn" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge">3</span>
+        </button>
+        <!-- Dark Mode -->
+        <div class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode" tabindex="0"></div>
+        <!-- Hamburger -->
+        <div class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" tabindex="0">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Overlay -->
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- ========== COLLECTIONS PAGE ========== -->
+  <main class="collections-page">
+
+    <!-- Hero Banner -->
+    <section class="collections-hero">
+      <div class="container">
+        <h1 class="collections-hero-title">Our <span class="gold-text">Collections</span></h1>
+        <p class="collections-hero-subtitle">Explore over 130 handcrafted luxury pieces across 30+ exquisite categories. Every jewel tells a story of beauty, passion, and timeless artistry.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Toolbar: Search, Count, Sort, View -->
+      <div class="collections-toolbar">
+        <div class="toolbar-left">
+          <div class="toolbar-search">
+            <span class="toolbar-search-icon">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="collection-search" placeholder="Search jewellery..." aria-label="Search products">
+          </div>
+          <div class="product-count" id="product-count">
+            Showing <span id="product-count-num">0</span> products
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <select class="sort-select" id="sort-select" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest First</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid" aria-label="Grid view">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="view-btn" data-view="list" aria-label="List view">
+              <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Layout: Sidebar + Products -->
+      <div class="collections-layout">
+
+        <!-- Mobile Category Toggle -->
+        <button class="mobile-cat-toggle" id="mobile-cat-toggle">
+          <span>Browse Categories</span>
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <!-- Category Sidebar -->
+        <aside class="category-sidebar" id="category-sidebar">
+          <div class="sidebar-title">
+            <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Categories
+          </div>
+          <div id="category-list-container">
+            <!-- Rendered by JS -->
+          </div>
+        </aside>
+
+        <!-- Products Area -->
+        <section class="products-area">
+          <div class="active-category-header">
+            <h2 class="active-category-name" id="active-category-name">All Products</h2>
+            <p class="active-category-desc" id="active-category-desc">Browse our complete luxury jewellery catalogue.</p>
+          </div>
+
+          <div class="products-grid" id="products-grid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="pagination" id="pagination">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><span>Golden Aura</span></div>
+          <p>Crafting timeless elegance since 2001. Every piece tells a story of beauty, passion, and unparalleled artistry.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+            <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.182-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.177-4.068-2.845 0-4.515 2.135-4.515 4.34 0 .859.331 1.781.745 2.282a.3.3 0 01.069.288l-.278 1.133c-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.527-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Best Sellers</a></li>
+            <li><a href="#">Rings</a></li>
+            <li><a href="#">Necklaces</a></li>
+            <li><a href="#">Earrings</a></li>
+            <li><a href="#">Bracelets</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Care Instructions</a></li>
+            <li><a href="#">Warranty</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Artisans</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Aura. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="collections.js"></script>
+</body>
+</html>
